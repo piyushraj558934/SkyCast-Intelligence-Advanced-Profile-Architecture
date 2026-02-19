@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Profile Modal | Pawan Singh</title>
+    <meta name="description" content="Interactive profile card with social sharing modal for Bollywood Singer Pawan Singh">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+
+    <link rel="stylesheet" href="input.css">
+    
+ 
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%236366f1'%3E%3Cpath d='M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm3-3c-.83 0-1.5-.67-1.5-1.5S17.67 9 18.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z'/%3E%3C/svg%3E">
+</head>
+<body>
+
+    <div class="orbital-elements">
+        <div class="orbital-element" data-element="1"></div>
+        <div class="orbital-element" data-element="2"></div>
+        <div class="orbital-element" data-element="3"></div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <!-- Profile Card -->
+        <article class="profile-card" aria-labelledby="profile-name" aria-describedby="profile-title">
+            <div class="profile-image-container">
+                <img src="/image/pic333.png" 
+                     alt="Portrait of Pawan Singh" 
+                     class="profile-avatar"
+                     loading="lazy">
+            </div>
+            
+            <h1 id="profile-name" class="profile-name">Pawan Singh</h1>
+            <p id="profile-title" class="profile-title">Bollywood Singer & Performer</p>
+            
+            <p class="profile-description">
+                Award-winning playback singer known for hit Bollywood tracks and soulful performances.
+            </p>
+            
+            <div class="profile-actions">
+                <button class="btn btn-primary" onclick="openModal()" aria-label="Open sharing options">
+                    <i class="fas fa-share-alt" aria-hidden="true"></i>
+                    <span>Share Profile</span>
+                </button>
+                <button class="btn btn-secondary" aria-label="Follow Pawan Singh" onclick="handleFollow()">
+                    <i class="fas fa-user-plus" aria-hidden="true"></i>
+                    <span>Follow</span>
+                </button>
+            </div>
+            
+            <div class="profile-stats">
+                <div class="stat-item">
+                    <div class="stat-number" data-count="125">0</div>
+                    <div class="stat-label">Followers</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-count="50">0</div>
+                    <div class="stat-label">Tracks</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-count="15">0</div>
+                    <div class="stat-label">Awards</div>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <!-- Share Modal -->
+    <div class="modal" id="shareModal" role="dialog" aria-labelledby="modalTitle" aria-hidden="true">
+        <div class="modal-overlay" onclick="closeModal()" tabindex="-1" aria-label="Close modal"></div>
+        
+        <div class="modal-content" role="document">
+            <header class="modal-header">
+                <h2 id="modalTitle" class="modal-title">Share Profile</h2>
+                <button class="modal-close" onclick="closeModal()" aria-label="Close sharing modal">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </header>
+            
+            <div class="modal-body">
+                <p class="modal-subtitle">Share Pawan Singh's profile across social platforms</p>
+                
+                <div class="social-grid">
+                    <button class="social-icon" data-social="facebook" aria-label="Share on Facebook">
+                        <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                        <span class="social-label">Facebook</span>
+                    </button>
+                    
+                    <button class="social-icon" data-social="twitter" aria-label="Share on Twitter">
+                        <i class="fab fa-twitter" aria-hidden="true"></i>
+                        <span class="social-label">Twitter</span>
+                    </button>
+                    
+                    <button class="social-icon" data-social="instagram" aria-label="Share on Instagram">
+                        <i class="fab fa-instagram" aria-hidden="true"></i>
+                        <span class="social-label">Instagram</span>
+                    </button>
+                    
+                    <button class="social-icon" data-social="whatsapp" aria-label="Share on WhatsApp">
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                        <span class="social-label">WhatsApp</span>
+                    </button>
+                    
+                    <button class="social-icon" data-social="telegram" aria-label="Share on Telegram">
+                        <i class="fab fa-telegram" aria-hidden="true"></i>
+                        <span class="social-label">Telegram</span>
+                    </button>
+                    
+                    <button class="social-icon" data-social="link" aria-label="Copy profile link">
+                        <i class="fas fa-link" aria-hidden="true"></i>
+                        <span class="social-label">Copy Link</span>
+                    </button>
+                </div>
+                
+                <div class="modal-footer">
+                    <p>Share this profile to help spread Pawan Singh's music</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div class="notification-container" id="notificationContainer"></div>
+    <script src="/src/index.js"></script>
+</body>
+</html>
